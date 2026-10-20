@@ -17,7 +17,7 @@ cursor.execute('''
 ''')
 
 # 3. Добавляем пару тестовых записей, чтобы сразу было что показать
-cursor.execute("INSERT INTO items (title, year, genre, image_url, description) VALUES ('Тестовый фильм', 2024, 'Драма', 'https://via.placeholder.com/300', 'Описание для теста')")
+cursor.execute("INSERT INTO items (title, year, genre, image_url, description) VALUES ('Тестовый фильм', 4656374, 'Драма', 'https://via.placeholder.com/300', 'Описание для теста')")
 
 # 4. Сохраняем изменения и закрываем файл
 conn.commit()

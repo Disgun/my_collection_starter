@@ -3,6 +3,27 @@ import sqlite3
 
 app = Flask(__name__)
 
+test_items = [
+    {
+        "title":"Матрица",
+        "year":1999,
+        "genre":"Фантастика",
+        "image_url":"https://clck.ru/3WaPNC"
+    },
+    {
+        "title": "Начало",
+        "year": 2010,
+        "genre": "Триллер",
+        "image_url": "https://clck.ru/3WaPTT"
+    },
+    {
+        "title": "Интерстеллар",
+        "year": 2014,
+        "genre": "Фантастика",
+        "image_url": "https://clck.ru/3WaPXC"
+    }
+]
+
 # Функция для подключения к БД
 def get_db():
     conn = sqlite3.connect('collection.db')
@@ -19,7 +40,7 @@ def index():
     # items = cursor.fetchall()
     # return render_template('index.html', items=items)
     
-    return render_template('index.html', items=[])  # Пока возвращаем пустой список
+    return render_template('index.html', items=test_items)
 
 # === СТРАНИЦА ЭЛЕМЕНТА ===
 @app.route('/item/<int:item_id>')

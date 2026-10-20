@@ -16,9 +16,14 @@
 
 <!-- Задание: Создай сетку карточек -->
 <div class="grid" id="items-grid">
-    <!-- Здесь будут карточки из БД -->
-    <!-- Используй цикл: {% for item in items %} ... {% endfor %} -->
-    
-    <p>Пока нет элементов. <a href="{{ url_for('add') }}">Добавить первый!</a></p>
+    {% for item in items %}
+    <div class="card">
+        <img src="{{ item.image_url}}" alt="{{item.title}}"> <!--как формируется изображение-->
+        <div class="card-content">
+            <h3 class="card-title">{{item.title}}</h3>
+            <p class="card-meta">{{item.year}} • {{item.genre}}</p>
+        </div>
+    </div>
+    {% endfor %}
 </div>
 {% endblock %}
