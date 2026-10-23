@@ -21,6 +21,42 @@ test_items = [
         "year": 2014,
         "genre": "Фантастика",
         "image_url": "https://clck.ru/3WaPXC"
+    },
+        {
+        "title":"Матрица",
+        "year":1999,
+        "genre":"Фантастика",
+        "image_url":"https://clck.ru/3WaPNC"
+    },
+    {
+        "title": "Начало",
+        "year": 2010,
+        "genre": "Триллер",
+        "image_url": "https://clck.ru/3WaPTT"
+    },
+    {
+        "title": "Интерстеллар",
+        "year": 2014,
+        "genre": "Фантастика",
+        "image_url": "https://clck.ru/3WaPXC"
+    },
+        {
+        "title":"Матрица",
+        "year":1999,
+        "genre":"Фантастика",
+        "image_url":"https://clck.ru/3WaPNC"
+    },
+    {
+        "title": "Начало",
+        "year": 2010,
+        "genre": "Триллер",
+        "image_url": "https://clck.ru/3WaPTT"
+    },
+    {
+        "title": "Интерстеллар",
+        "year": 2014,
+        "genre": "Фантастика",
+        "image_url": "https://clck.ru/3WaPXC"
     }
 ]
 
