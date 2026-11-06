@@ -16,11 +16,24 @@ cursor.execute('''
     )
 ''')
 
-# 3. Добавляем пару тестовых записей, чтобы сразу было что показать
-cursor.execute("INSERT INTO items (title, year, genre, image_url, description) VALUES ('Тестовый фильм', 4656374, 'Драма', 'https://via.placeholder.com/300', 'Описание для теста')")
+# 3. Добавляем тестовые записи по одной (максимально просто и понятно)
+cursor.execute("""
+    INSERT INTO items (title, year, genre, image_url, description) 
+    VALUES ('Поднятие уровня в одиночку', 2018, 'Экшен, Фэнтези', 'https://clck.ru/3WiGxp', 'Охотник ранга E получает уникальную систему.')
+""")
+
+cursor.execute("""
+    INSERT INTO items (title, year, genre, image_url, description) 
+    VALUES ('Человек-бензопила', 2018, 'Экшен, Ужасы', 'https://clck.ru/3WiH2b', 'Дэндзи сливается со своим демоном-питомцем.')
+""")
+
+cursor.execute("""
+    INSERT INTO items (title, year, genre, image_url, description) 
+    VALUES ('dfvvd', 2000, 'Экшен, Ужасы', 'https://clck.ru/3WiH2b', 'sdcdccsdc.')
+""")
 
 # 4. Сохраняем изменения и закрываем файл
 conn.commit()
 conn.close()
 
-print("База данных collection.db успешно создана!")
+print("База данных collection.db успешно создана с тестовыми данными!")
