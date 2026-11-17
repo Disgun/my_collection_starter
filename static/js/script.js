@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 
 // Находим форму по ID
+
 const form = document.getElementById('add-form');
 // Проверяем, существует ли форма (чтобы не было ошибок на других страницах)
 if (form) {
@@ -33,20 +34,40 @@ if (form) {
         // Отменяем стандартное поведение браузера (перезагрузку страницы)
         event.preventDefault();
         // Получаем значения полей
+        function showError(fieldElement, message){
+            const parent = fieldElement.parentElement;
+            const errorSpan = parent.querySelector('.error-message');
+
+            if(errorSpan){
+                errorSpan.textContent = message;
+                errorSpan.classList.add('visible');
+            }
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(span => {
+                span.textContent = '';
+                span.classList.remove('visible');
+            });
+        }
+
+        clearErrors();
+
         const titleInput = document.getElementById('title');
         const yearInput = document.getElementById('year');
+        
         // Пример кастомной проверки
         if (titleInput.value.trim().length < 3) {
-            alert('Название должно содержать минимум 3 символа');
+            showError(titleInput, 'Название должно содержать минимум 3 символа');
             return; // Прерываем выполнение функции
         }
-        if (yearInput.value < 1800 || yearInput.value > 2099) {
-            alert('Год должен быть в диапазоне от 1800 до 2099');
+        if (yearInput.value < 1950 || yearInput.value > 2027) {
+            showError(yearInput, 'Год должен быть в диапазоне от 1950 до 2027');
             return;
         }
         // Если все проверки пройдены — данные готовы к отправке
         console.log('Форма валидна, данные готовы к отправке на сервер');
-        // form.submit(); // (опционально) программная отправка формы
+        form.submit();
     });
 }
 

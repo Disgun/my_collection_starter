@@ -27,11 +27,6 @@ cursor.execute("""
     VALUES ('Человек-бензопила', 2018, 'Экшен, Ужасы', 'https://clck.ru/3WiH2b', 'Дэндзи сливается со своим демоном-питомцем.')
 """)
 
-cursor.execute("""
-    INSERT INTO items (title, year, genre, image_url, description) 
-    VALUES ('dfvvd', 2000, 'Экшен, Ужасы', 'https://clck.ru/3WiH2b', 'sdcdccsdc.')
-""")
-
 # 4. Сохраняем изменения и закрываем файл
 conn.commit()
 conn.close()

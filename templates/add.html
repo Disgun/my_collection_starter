@@ -9,13 +9,13 @@
 <form method="POST" action="{{url_for('add')}}" id="add-form" novalidate>
     <div class="form-group">
         <label for="title">Название</label>
-        <input type="text" id="title" name="title" required minlength="2" placeholder="Например: Атака титанов">
-        <span class="error-message"></span>
+        <input type="text" id="title" name="title" required minlength="3" placeholder="Например: Атака титанов">
+        <span class="error-message {% if errors.title %}visible{% endif %}">{{errors.title}}</span>
     </div>
     <div class="form-group">
         <label for="year">Год</label>
-        <input type="number" id="year" name="year" required min="1950" max="2026" placeholder="2023">
-        <span class="error-message"></span>
+        <input type="number" id="year" name="year" required min="1950" max="2027" placeholder="2023">
+        <span class="error-message {% if errors.year %}visible{% endif %}">{{errors.year}}</span>
     </div>
     <div class="form-group">
         <label for="genre">Жанр</label>
@@ -24,15 +24,22 @@
             <option value="Экшен">Экшен</option>
             <option value="Фэнтези">Фэнтези</option>
             <option value="Драма">Драма</option>
+            <option value="Ужасы">Ужасы</option>
+            <option value="Психология">Психология</option>
+            <option value="Спорт">Спорт</option>
+            <option value="Темное фэнтези">Темное фэнтези</option>
         </select>
+        <span class="error-message {% if errors.genre %}visible{% endif %}">{{errors.genre}}</span>
     </div>
     <div class="form-group">
         <label for="image_url">Ссылка на картинку</label>
         <input type="url" id="image_url" name="image_url" placeholder="https://...">
+        <span class="error-message {% if errors.image_url %}visible{% endif %}">{{errors.image_url}}</span>
     </div>
     <div class="form-group">
         <label for="description">Описание</label>
         <textarea id="description" name="description" rows="3"></textarea>
+        <span class="error-message {% if errors.description %}visible{% endif %}">{{errors.description}}</span>
     </div>
     <button type="submit" class="btn">Добавить</button>
 </form>

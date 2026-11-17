@@ -1,52 +1,10 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 import sqlite3
+import re
 
 app = Flask(__name__)
+app.json.ensure_ascii = False
 
-test_items = [
-    {
-        "title": "Поднятие уровня в одиночку (Solo Leveling)",
-        "year": 2018,
-        "genre": "Экшен, Фэнтези",
-        "image_url": "https://clck.ru/3WiGxp",
-        "description": "Охотник ранга E, считавшийся слабейшим в мире, получает уникальную систему, позволяющую ему повышать свой уровень без ограничений."
-    },
-    {
-        "title": "Человек-бензопила (Chainsaw Man)",
-        "year": 2018,
-        "genre": "Экшен, Ужасы",
-        "image_url": "https://clck.ru/3WiH2b",
-        "description": "Дэндзи, бедный юноша, сливается со своим демоном-питомцем и становится Человеком-бензопилой, чтобы работать на государственную организацию."
-    },
-    {
-        "title": "Истинная красота (True Beauty)",
-        "year": 2018,
-        "genre": "Романтика, Повседневность",
-        "image_url": "https://clck.ru/3WiH5C",
-        "description": "Старшеклассница осваивает искусство макияжа и превращается в школьную богиню, скрывая свое истинное лицо от одноклассников."
-    },
-    {
-        "title": "Атака титанов (Attack on Titan)",
-        "year": 2009,
-        "genre": "Экшен, Драма",
-        "image_url": "https://clck.ru/3WiH7k",
-        "description": "Человечество живет за огромными стенами, защищающими их от гигантских людоедов-титанов. Юный Эрен клянется уничтожить их всех."
-    },
-    {
-        "title": "Бастард (Bastard)",
-        "year": 2014,
-        "genre": "Триллер, Психология",
-        "image_url": "https://clck.ru/3WiHAp",
-        "description": "Тихий школьник узнает страшную тайну: его уважаемый отец является серийным убийцей, и теперь он должен решить, спасти жертву или покрыть отца."
-    },
-    {
-        "title": "Волейбол!! (Haikyuu!!)",
-        "year": 2012,
-        "genre": "Спорт, Повседневность",
-        "image_url": "https://clck.ru/3WiHDQ",
-        "description": "Низкорослый, но невероятно прыгучий Хината поступает в старшую школу, чтобы стать звездой волейбольной команды и повторить путь 'Маленького гиганта'."
-    }
-]
 
 # Функция для подключения к БД
 def get_db():
@@ -58,48 +16,67 @@ def get_db():
 @app.route('/')
 def index():
     # Задание: Получи все элементы из БД и передай в шаблон
-    # conn = get_db()
-    # cursor = conn.cursor()
-    # cursor.execute("SELECT * FROM items")
-    # items = cursor.fetchall()
-    # return render_template('index.html', items=items)
-    
-    return render_template('index.html', items=test_items)
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM items")
+    items = cursor.fetchall()
+    return render_template('index.html', items=items)
 
 # === СТРАНИЦА ЭЛЕМЕНТА ===
 @app.route('/item/<int:item_id>')
 def item(item_id):
     # Задание: Получи один элемент по ID из БД
-    # conn = get_db()
-    # cursor = conn.cursor()
-    # cursor.execute("SELECT * FROM items WHERE id = ?", (item_id,))
-    # item = cursor.fetchone()
-    # return render_template('item.html', item=item)
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM items WHERE id = ?", (item_id,))
+    item = cursor.fetchone()
+    return render_template('item.html', item=item)
     
-    return "Страница элемента (доделай!)"
+    #return "Страница элемента (доделай!)"
 
 # === ФОРМА ДОБАВЛЕНИЯ ===
 @app.route('/add', methods=['GET', 'POST'])
 def add():
     if request.method == 'POST':
         # Задание: Получи данные из формы и сохрани в БД
-        # title = request.form['title']
-        # year = request.form['year']
-        # genre = request.form['genre']
-        # image_url = request.form['image_url']
-        # description = request.form['description']
+        title = request.form.get('title','')
+        year = request.form.get('year','')
+        genre = request.form.get('genre','')
+        image_url = request.form.get('image_url','')
+        description = request.form.get('description','')
+
+        errors = {}
+
+        #Проверка поля Название
+        if len(title.strip())<3:
+            errors['title'] = "Название должно содержать минимум 3 символа"
+            
+        if not re.match(r"^\d{4}$", year): # Проверка года
+            errors['year'] = "Год должен состоять ровно из 4 цифр."
+
+        if not genre or not re.match(r"^[а-яА-Яa-zA-Z\s]+$", genre): # Проверка жанра 
+            errors['genre'] = "Жанр должен содержать только буквы."
+
+        if image_url and not re.match(r"^https?://", image_url): # Проверка URL (если заполнено)
+            errors['image_url'] = "Ссылка должна начинаться с http:// или https://"
+
+        if description and len(description.strip()) < 20: # Проверка описания 
+            errors['description'] = "Описание должно содержать минимум 20 символов."
+
+        if errors:
+            return render_template('add.html', errors=errors)
         
-        # conn = get_db()
-        # cursor = conn.cursor()
-        # cursor.execute("""
-        #     INSERT INTO items (title, year, genre, image_url, description)
-        #     VALUES (?, ?, ?, ?, ?)
-        # """, (title, year, genre, image_url, description))
-        # conn.commit()
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute("""
+             INSERT INTO items (title, year, genre, image_url, description)
+             VALUES (?, ?, ?, ?, ?)
+         """, (title, year, genre, image_url, description))
+        conn.commit()
         
         return redirect(url_for('index'))
     
-    return render_template('add.html')
+    return render_template('add.html',errors={})
 
 # === СТРАНИЦА "О ПРОЕКТЕ" ===
 @app.route('/about')
@@ -110,13 +87,11 @@ def about():
 @app.route('/api/items')
 def api_items():
     # Задание: Верни все элементы в формате JSON
-    # conn = get_db()
-    # cursor = conn.cursor()
-    # cursor.execute("SELECT * FROM items")
-    # items = [dict(row) for row in cursor.fetchall()]
-    # return jsonify(items)
-    
-    return "API (доделай!)"
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM items")
+    items = [dict(row) for row in cursor.fetchall()]
+    return jsonify(items)
 
 if __name__ == '__main__':
     app.run(debug=True)
