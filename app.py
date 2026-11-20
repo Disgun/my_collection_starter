@@ -5,7 +5,6 @@ import re
 app = Flask(__name__)
 app.json.ensure_ascii = False
 
-
 # Функция для подключения к БД
 def get_db():
     conn = sqlite3.connect('collection.db')
