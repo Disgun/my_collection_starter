@@ -27,7 +27,7 @@ function renderItems(itemsToRender){
             <div class="card-content">
                 <h3 class="card-title">${item.title}</h3>
                 <p class="card-meta">${item.year} • ${item.genre}</p>
-                <p class="card-meta-desc">${item.desc}</p>
+                <p class="card-meta-desc">${item.description}</p>
             </div>
         </a>
         `;
